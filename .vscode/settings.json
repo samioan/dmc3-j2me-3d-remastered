@@ -1,0 +1,6 @@
+{
+  "cmake.sourceDirectory": "${workspaceFolder}/dmc3d/port",
+  "cmake.configureOnOpen": false,
+  "files.exclude": {"**/__pycache__": true},
+  "search.exclude": {"dmc3d/extracted": true, "dmc3d/port/build": true}
+}

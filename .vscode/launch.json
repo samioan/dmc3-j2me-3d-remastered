@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Devil May Cry 3D",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/dmc3d/port/build/Debug/dmc3d.exe",
+      "args": ["--width", "570"],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Build Debug"
+    }
+  ]
+}

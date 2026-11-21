@@ -1,0 +1,26 @@
+{
+  "$comment": "The port's configuration (kit/j2pk/config.py). Class names are the JAR's; names.map renames apply.",
+  "id": "dmc3d",
+  "title": "Devil May Cry 3D",
+  "build": "Devil May Cry 1.0.1, 240x320",
+  "jar": "Devil May Cry 3D SE K800i-4.jar",
+  "sha256": "e7e60cf2fda43421b17511afa1e64ae08979086e4c04a33281a5af320bf83fab",
+  "package": "",
+  "decompiler": "sporeflower",
+  "split_locals": true,
+  "stubs": ["cldcapi11.jar", "midpapi20.jar", "nokiaui.jar", "mascot3.jar"],
+  "typecode_class_prefix": "L",
+  "exe": "dmc3d",
+  "launcher": "DevilMayCry3D",
+  "emit": ["DevilMayCry_J", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m"],
+  "base_width": 240,
+  "wide_width": 570,
+  "oracle": {
+    "classes": ["DevilMayCry_J", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m"],
+    "midlet": "DevilMayCry_J",
+    "canvas": "l",
+    "state": [],
+    "threads": "services",
+    "show_notify": true
+  }
+}
