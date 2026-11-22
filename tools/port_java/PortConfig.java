@@ -57,6 +57,63 @@ final class PortConfig {
       }
    }
 
+   private static int savedX, savedY, savedW, savedH;
+
+   /**
+    * Before a flush of the game's full-screen overlays (l.a(Graphics3D, ...): the title's white fade,
+    * the mission start / end and damage flashes, quads far larger than the view): the clip spans the
+    * whole screen, so the overlay covers the side strips too. restoreClip puts the game's clip back.
+    */
+   static void wideClip(Graphics g) {
+      int u = ui();
+      if (u > 0) {
+         savedX = g.getClipX();
+         savedY = g.getClipY();
+         savedW = g.getClipWidth();
+         savedH = g.getClipHeight();
+         g.setClip(-u, 0, screenWidth, HEIGHT);
+      }
+   }
+
+   static void restoreClip(Graphics g) {
+      if (ui() > 0) {
+         g.setClip(savedX, savedY, savedW, savedH);
+      }
+   }
+
+   /** The screen's left edge in the layout's coordinates (0 on the phone). */
+   static int left() {
+      return -ui();
+   }
+
+   /** The screen's right edge for a layout edge at width (width on the phone). */
+   static int right(int width) {
+      return width + ui();
+   }
+
+   /** The screen's width for a layout width (width on the phone). */
+   static int full(int width) {
+      return width + 2 * ui();
+   }
+
+   /**
+    * l.d(Graphics, int), the pulsing bar behind a selected row: block i of 40 (6 pixels each on the
+    * phone, 0..19 from the left edge, 20..39 to the right one) spread over the whole screen width.
+    */
+   static void barBlock(Graphics g, int i, int y) {
+      int u = ui();
+      if (u <= 0) {
+         g.fillRect(i * 6, y, 6, 20);
+         return;
+      }
+
+      int x0 = -u + i * screenWidth / 40;
+      int x1 = -u + (i + 1) * screenWidth / 40;
+      wideClip(g);
+      g.fillRect(x0, y, x1 - x0, 20);
+      restoreClip(g);
+   }
+
    /** l.m(Graphics3D): the sky backdrop quad, 0..width on the phone, widened by the side strips. */
    static int[] backdrop(int width, int height) {
       int u = ui();

@@ -729,9 +729,9 @@ void l::m_a_Graphics(Ref<Graphics> p1) {
       this->l::m_b_Graphics(p1);
    }
    if (((l::a_z || l::b_z))) {
-      (p1)->setClip(0, 0, 260, this->getHeight());
+      PortConfig::worldClip(p1, 0, 0, 260, this->getHeight());
       (p1)->setColor(16777215);
-      ([&]{ auto _t2 = p1; auto _t3 = 0; auto _t4 = 0; auto _t5 = this->getWidth(); auto _t6 = this->getHeight(); return _t2->fillRect(_t3, _t4, _t5, _t6); }());
+      ([&]{ auto _t2 = p1; auto _t3 = PortConfig::left(); auto _t4 = 0; auto _t5 = PortConfig::full(this->getWidth()); auto _t6 = this->getHeight(); return _t2->fillRect(_t3, _t4, _t5, _t6); }());
    }
    (l::a_LGraphics3D)->release(p1);
 }
@@ -909,19 +909,23 @@ void l::m_a_GraphicsStringI(Ref<Graphics> p1, Ref<String> p2, jint p3) {
          for (; (v5 < 50); (v5++)) {
             jint v6 = jsub32(250, jmul32(v5, 5));
             (p1)->setColor((((jshl32((jint)(v6), (jint)(16))) | (jshl32((jint)(v6), (jint)(8)))) | v6));
-            (p1)->fillRect(jmul32((v4)[0], v5), (v4)[1], (v4)[2], (v4)[3]);
-            ([&]{ auto _t2 = p1; auto _t3 = jsub32(([&]{ auto _t0 = this->getWidth(); auto _t1 = jmul32((v4)[0], v5); return jsub32(_t0, _t1); }()), 1); auto _t4 = (v4)[1]; auto _t5 = (v4)[2]; auto _t6 = (v4)[3]; return _t2->fillRect(_t3, _t4, _t5, _t6); }());
+            PortConfig::wideClip(p1);
+            ([&]{ auto _t2 = p1; auto _t3 = ([&]{ auto _t0 = PortConfig::left(); auto _t1 = jmul32((v4)[0], v5); return jadd32(_t0, _t1); }()); auto _t4 = (v4)[1]; auto _t5 = (v4)[2]; auto _t6 = (v4)[3]; return _t2->fillRect(_t3, _t4, _t5, _t6); }());
+            ([&]{ auto _t9 = p1; auto _t10 = jsub32(([&]{ auto _t7 = PortConfig::right(this->getWidth()); auto _t8 = jmul32((v4)[0], v5); return jsub32(_t7, _t8); }()), 1); auto _t11 = (v4)[1]; auto _t12 = (v4)[2]; auto _t13 = (v4)[3]; return _t9->fillRect(_t10, _t11, _t12, _t13); }());
+            PortConfig::restoreClip(p1);
          }
       }
       (p1)->setColor(16777215);
-      ([&]{ auto _t7 = p1; auto _t8 = 0; auto _t9 = jsub32((v4)[1], 2); auto _t10 = this->getWidth(); auto _t11 = 2; return _t7->fillRect(_t8, _t9, _t10, _t11); }());
-      ([&]{ auto _t12 = p1; auto _t13 = 0; auto _t14 = jsub32(jadd32((v4)[1], (v4)[3]), 2); auto _t15 = this->getWidth(); auto _t16 = 2; return _t12->fillRect(_t13, _t14, _t15, _t16); }());
+      PortConfig::wideClip(p1);
+      ([&]{ auto _t14 = p1; auto _t15 = PortConfig::left(); auto _t16 = jsub32((v4)[1], 2); auto _t17 = PortConfig::full(this->getWidth()); auto _t18 = 2; return _t14->fillRect(_t15, _t16, _t17, _t18); }());
+      ([&]{ auto _t19 = p1; auto _t20 = PortConfig::left(); auto _t21 = jsub32(jadd32((v4)[1], (v4)[3]), 2); auto _t22 = PortConfig::full(this->getWidth()); auto _t23 = 2; return _t19->fillRect(_t20, _t21, _t22, _t23); }());
       (p1)->setColor(2105376);
-      ([&]{ auto _t17 = p1; auto _t18 = 0; auto _t19 = (v4)[1]; auto _t20 = this->getWidth(); auto _t21 = 1; return _t17->fillRect(_t18, _t19, _t20, _t21); }());
-      ([&]{ auto _t22 = p1; auto _t23 = 0; auto _t24 = jadd32((v4)[1], (v4)[3]); auto _t25 = this->getWidth(); auto _t26 = 1; return _t22->fillRect(_t23, _t24, _t25, _t26); }());
+      ([&]{ auto _t24 = p1; auto _t25 = PortConfig::left(); auto _t26 = (v4)[1]; auto _t27 = PortConfig::full(this->getWidth()); auto _t28 = 1; return _t24->fillRect(_t25, _t26, _t27, _t28); }());
+      ([&]{ auto _t29 = p1; auto _t30 = PortConfig::left(); auto _t31 = jadd32((v4)[1], (v4)[3]); auto _t32 = PortConfig::full(this->getWidth()); auto _t33 = 1; return _t29->fillRect(_t30, _t31, _t32, _t33); }());
+      PortConfig::restoreClip(p1);
       this->l::m_b_GraphicsStringIII(p1, p2, 0, 7, p3);
-   } catch (JavaThrow& _ex27) {
-      Ref<Exception> e2 = jcaught<Exception>(_ex27);
+   } catch (JavaThrow& _ex34) {
+      Ref<Exception> e2 = jcaught<Exception>(_ex34);
    }
 }
 
@@ -1294,8 +1298,8 @@ void l::m_d_GraphicsI(Ref<Graphics> p1, jint p2) {
             (v6 = 12);
          }
          (p1)->setColor((((jshl32((jint)(v6), (jint)(16))) | (jshl32((jint)((jsub32(12, v3))), (jint)(8)))) | (jsub32(12, v3))));
-         (p1)->fillRect(jmul32((v5 % 40), 6), jsub32(p2, 2), 6, 20);
-         (p1)->fillRect(jmul32((jsub32(jsub32(40, (v5 % 40)), 1)), 6), jsub32(p2, 2), 6, 20);
+         PortConfig::barBlock(p1, (v5 % 40), jsub32(p2, 2));
+         PortConfig::barBlock(p1, jsub32(jsub32(40, (v5 % 40)), 1), jsub32(p2, 2));
       }
    }
 }
@@ -7654,7 +7658,9 @@ void l::m_m_Graphics(Ref<Graphics> p1) {
       (l::a_LGraphics3D)->flush();
    } else if ((((l::b_b == 3) || (l::b_b == 4)))) {
       this->l::m_a_Graphics3DI(l::a_LGraphics3D, 2);
+      PortConfig::wideClip(p1);
       (l::a_LGraphics3D)->flush();
+      PortConfig::restoreClip(p1);
       if (((l::x_i < 50))) {
          this->l::m_a_GraphicsStringIIIZZ(p1, jcat(jstr(jcat(jstr(((this)->f_ALString)[101]), jstr(((this)->f_ALString)[166]))), jstr((jadd32(l::x_i, 1)))), 9, 70, 0, true, true);
          this->l::m_a_GraphicsStringIIIZZ(p1, ((l::a_Lm)->a_ALString)[0], 9, 90, 0, true, true);
@@ -7669,7 +7675,9 @@ void l::m_m_Graphics(Ref<Graphics> p1) {
    if (((l::t_i > 0))) {
       this->l::M();
       this->l::m_a_Graphics3DIIIZZZ(l::a_LGraphics3D, l::t_i, 20, 0, true, true, true);
+      PortConfig::wideClip(p1);
       (l::a_LGraphics3D)->flush();
+      PortConfig::restoreClip(p1);
       this->l::m_b_z_V();
       if (((l::w_i >= 18))) {
          return;
@@ -7681,7 +7689,9 @@ void l::m_m_Graphics(Ref<Graphics> p1) {
       } else {
          this->l::m_a_Graphics3DIIIZZZ(l::a_LGraphics3D, l::w_i, 20, 0, true, true, true);
       }
+      PortConfig::wideClip(p1);
       (l::a_LGraphics3D)->flush();
+      PortConfig::restoreClip(p1);
       this->l::m_b_z_V();
       if (((l::b_b == 8))) {
          Arr<Ref<String>> v6 = Arr<Ref<String>>::of({Ref<String>(((this)->f_ALString)[146]), Ref<String>(((this)->f_ALString)[147])});
@@ -7704,7 +7714,9 @@ void l::m_m_Graphics(Ref<Graphics> p1) {
    } else if (((l::M_i < 0))) {
       if ((((((l::m_AAi)[0])[37] > 0) && (l::b_b != 4)))) {
          this->l::m_a_Graphics3DI(l::a_LGraphics3D, ((((l::m_AAi)[0])[37] != 1) ? 1 : 0));
+         PortConfig::wideClip(p1);
          (l::a_LGraphics3D)->flush();
+         PortConfig::restoreClip(p1);
       }
       if ((((l::b_b == 0) && ((((l::J_Ai)[0] == -1) || (((l::m_AAi)[1])[1] != 0)))))) {
          ((l::C_Ai)[0]++);
@@ -10310,7 +10322,9 @@ void l::m_s_Graphics(Ref<Graphics> p1) {
          this->l::m_a_v_II(5, 9);
       }
    }
+   PortConfig::wideClip(p1);
    (l::a_LGraphics3D)->flush();
+   PortConfig::restoreClip(p1);
    jint v5 = ((l::ab == 0) ? 1 : 0);
    if (((l::af == 1))) {
       if (((l::ab != 2))) {

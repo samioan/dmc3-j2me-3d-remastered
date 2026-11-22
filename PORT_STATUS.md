@@ -23,6 +23,8 @@ the last `j2pk verify` result, what is open. An agent starting work reads this f
        pause; tools/port_java/PortMenu.java, sub-page ao 60); widescreen: the 240 layout centred, the
        mission's 3D band (clip y 40..220) and sky backdrop widened to the whole width, at the phone's
        projection scale (kit micro3d: field of view from the canvas width, not the widened screen).
+       The menu title band, the row bar, the white fade and the mission's overlay flashes (Mascot
+       quads, flushed with the clip widened) span the whole screen.
        Frames are 66 ms (port.json oracle.frame_ms 66: l.r measures from before its previous sleep,
        so with no drawing time it ran two frames per 66 ms).
        Not done: smooth-motion labels (3D frames are recorded as pixels).

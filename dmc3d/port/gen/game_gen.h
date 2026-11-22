@@ -28,10 +28,20 @@ struct PortConfig : Object {
    static inline jint HEIGHT{};
    static inline jint screenWidth{};
    static inline jboolean desktop{};
+   static inline jint savedX{};
+   static inline jint savedY{};
+   static inline jint savedW{};
+   static inline jint savedH{};
    PortConfig();
    static jint ui();
    static void beginFrame(Ref<Graphics> g_);
    static void worldClip(Ref<Graphics> g_, jint x, jint y, jint w, jint h_);
+   static void wideClip(Ref<Graphics> g_);
+   static void restoreClip(Ref<Graphics> g_);
+   static jint left();
+   static jint right(jint width);
+   static jint full(jint width);
+   static void barBlock(Ref<Graphics> g_, jint i_, jint y);
    static Arr<jint> backdrop(jint width, jint height);
    static void clinit();
    static inline int clinitState_ = 0; // 0 not started, 1 running, 2 done (the JVM's)

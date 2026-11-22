@@ -19,6 +19,54 @@ PORT_PATCHES: list[tuple[str, str, str, int]] = [
      "        PortConfig.worldClip(p1, 0, 40, 260, 180);\n", 1),
     ("l.java", "        int[] v4 = new int[] { 0, 0, 0, this.getWidth(), 0, 0, this.getWidth(), -this.getHeight(), 0, 0, -this.getHeight(), 0 };\n",
      "        int[] v4 = PortConfig.backdrop(this.getWidth(), this.getHeight());\n", 1),
+    # ---- widescreen: what spans the phone's width spans the whole screen
+    # the menu title band (l.a(Graphics, String, int)): its edge gradients at the screen's edges,
+    # its rules across the screen
+    ("l.java", "                p1.fillRect(v4[0] * v5, v4[1], v4[2], v4[3]);\n"
+               "                p1.fillRect(this.getWidth() - v4[0] * v5 - 1, v4[1], v4[2], v4[3]);\n",
+     "                PortConfig.wideClip(p1);\n"
+     "                p1.fillRect(PortConfig.left() + v4[0] * v5, v4[1], v4[2], v4[3]);\n"
+     "                p1.fillRect(PortConfig.right(this.getWidth()) - v4[0] * v5 - 1, v4[1], v4[2], v4[3]);\n"
+     "                PortConfig.restoreClip(p1);\n", 1),
+    ("l.java", "            p1.fillRect(0, v4[1] - 2, this.getWidth(), 2);\n"
+               "            p1.fillRect(0, v4[1] + v4[3] - 2, this.getWidth(), 2);\n"
+               "            p1.setColor(0x202020);\n"
+               "            p1.fillRect(0, v4[1], this.getWidth(), 1);\n"
+               "            p1.fillRect(0, v4[1] + v4[3], this.getWidth(), 1);\n",
+     "            PortConfig.wideClip(p1);\n"
+     "            p1.fillRect(PortConfig.left(), v4[1] - 2, PortConfig.full(this.getWidth()), 2);\n"
+     "            p1.fillRect(PortConfig.left(), v4[1] + v4[3] - 2, PortConfig.full(this.getWidth()), 2);\n"
+     "            p1.setColor(0x202020);\n"
+     "            p1.fillRect(PortConfig.left(), v4[1], PortConfig.full(this.getWidth()), 1);\n"
+     "            p1.fillRect(PortConfig.left(), v4[1] + v4[3], PortConfig.full(this.getWidth()), 1);\n"
+     "            PortConfig.restoreClip(p1);\n", 1),
+    # the pulsing bar behind a selected row (l.d(Graphics, int))
+    ("l.java", "            p1.fillRect(v5 % 40 * 6, p2 - 2, 6, 20);\n            p1.fillRect((40 - v5 % 40 - 1) * 6, p2 - 2, 6, 20);\n",
+     "            PortConfig.barBlock(p1, v5 % 40, p2 - 2);\n            PortConfig.barBlock(p1, 40 - v5 % 40 - 1, p2 - 2);\n", 1),
+    # the white flash at the end of l.a(Graphics)
+    ("l.java", "            p1.setClip(0, 0, 260, this.getHeight());\n            p1.setColor(0xFFFFFF);\n"
+               "            p1.fillRect(0, 0, this.getWidth(), this.getHeight());\n",
+     "            PortConfig.worldClip(p1, 0, 0, 260, this.getHeight());\n            p1.setColor(0xFFFFFF);\n"
+     "            p1.fillRect(PortConfig.left(), 0, PortConfig.full(this.getWidth()), this.getHeight());\n", 1),
+    # the full-screen overlays drawn with Mascot quads (l.a(Graphics3D, ...)): the title's white fade,
+    # the mission's start / end fills, fades and damage flashes; the renderer clips at the flush
+    ("l.java", "            this.a(a_LGraphics3D, ae++, 10, 0, true, true, true);\n\n            if (ae >= 10) {\n"
+               "                af = 1;\n                this.a_v(5, 9);\n            }\n        }\n\n        a_LGraphics3D.flush();\n",
+     "            this.a(a_LGraphics3D, ae++, 10, 0, true, true, true);\n\n            if (ae >= 10) {\n"
+     "                af = 1;\n                this.a_v(5, 9);\n            }\n        }\n\n"
+     "        PortConfig.wideClip(p1);\n        a_LGraphics3D.flush();\n        PortConfig.restoreClip(p1);\n", 1),
+    ("l.java", "            this.a(a_LGraphics3D, 2);\n            a_LGraphics3D.flush();\n",
+     "            this.a(a_LGraphics3D, 2);\n            PortConfig.wideClip(p1);\n            a_LGraphics3D.flush();\n"
+     "            PortConfig.restoreClip(p1);\n", 1),
+    ("l.java", "            this.a(a_LGraphics3D, t_i, 20, 0, true, true, true);\n            a_LGraphics3D.flush();\n",
+     "            this.a(a_LGraphics3D, t_i, 20, 0, true, true, true);\n            PortConfig.wideClip(p1);\n"
+     "            a_LGraphics3D.flush();\n            PortConfig.restoreClip(p1);\n", 1),
+    ("l.java", "                this.a(a_LGraphics3D, w_i, 20, 0, true, true, true);\n            }\n            a_LGraphics3D.flush();\n",
+     "                this.a(a_LGraphics3D, w_i, 20, 0, true, true, true);\n            }\n            PortConfig.wideClip(p1);\n"
+     "            a_LGraphics3D.flush();\n            PortConfig.restoreClip(p1);\n", 1),
+    ("l.java", "                this.a(a_LGraphics3D, m_AAi[0][37] != 1 ? 1 : 0);\n                a_LGraphics3D.flush();\n",
+     "                this.a(a_LGraphics3D, m_AAi[0][37] != 1 ? 1 : 0);\n                PortConfig.wideClip(p1);\n"
+     "                a_LGraphics3D.flush();\n                PortConfig.restoreClip(p1);\n", 1),
     # ---- PC OPTIONS (tools/port_java/PortMenu.java): one more row on the OPTIONS screen (l.v / l.aH,
     # sub-page ao 0) with the desktop menus, opening the PortMenu screen as sub-page 60
     ("l.java", "        int v2 = 3;\n        if (ar != 0) {\n            v2++;\n        }\n"

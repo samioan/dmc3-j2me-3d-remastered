@@ -44,6 +44,54 @@ void PortConfig::worldClip(Ref<Graphics> g_, jint x, jint y, jint w, jint h_) {
    }
 }
 
+void PortConfig::wideClip(Ref<Graphics> g_) {
+   J2ME_CALL("PortConfig.wideClip(Ljavax/microedition/lcdui/Graphics;)V");
+   jint u = PortConfig::ui();
+   if (((u > 0))) {
+      (PortConfig::savedX = (g_)->getClipX());
+      (PortConfig::savedY = (g_)->getClipY());
+      (PortConfig::savedW = (g_)->getClipWidth());
+      (PortConfig::savedH = (g_)->getClipHeight());
+      (g_)->setClip(jneg32(u), 0, PortConfig::screenWidth, 320);
+   }
+}
+
+void PortConfig::restoreClip(Ref<Graphics> g_) {
+   J2ME_CALL("PortConfig.restoreClip(Ljavax/microedition/lcdui/Graphics;)V");
+   if (((PortConfig::ui() > 0))) {
+      (g_)->setClip(PortConfig::savedX, PortConfig::savedY, PortConfig::savedW, PortConfig::savedH);
+   }
+}
+
+jint PortConfig::left() {
+   J2ME_CALL("PortConfig.left()I");
+   return jneg32(PortConfig::ui());
+}
+
+jint PortConfig::right(jint width) {
+   J2ME_CALL("PortConfig.right(I)I");
+   return jadd32(width, PortConfig::ui());
+}
+
+jint PortConfig::full(jint width) {
+   J2ME_CALL("PortConfig.full(I)I");
+   return jadd32(width, jmul32(2, PortConfig::ui()));
+}
+
+void PortConfig::barBlock(Ref<Graphics> g_, jint i_, jint y) {
+   J2ME_CALL("PortConfig.barBlock(Ljavax/microedition/lcdui/Graphics;II)V");
+   jint u = PortConfig::ui();
+   if (((u <= 0))) {
+      (g_)->fillRect(jmul32(i_, 6), y, 6, 20);
+      return;
+   }
+   jint x0 = jadd32(jneg32(u), (jmul32(i_, PortConfig::screenWidth) / 40));
+   jint x1 = jadd32(jneg32(u), (jmul32((jadd32(i_, 1)), PortConfig::screenWidth) / 40));
+   PortConfig::wideClip(g_);
+   (g_)->fillRect(x0, y, jsub32(x1, x0), 20);
+   PortConfig::restoreClip(g_);
+}
+
 Arr<jint> PortConfig::backdrop(jint width, jint height) {
    J2ME_CALL("PortConfig.backdrop(II)[I");
    jint u = PortConfig::ui();
@@ -55,6 +103,10 @@ void PortConfig::portDumpStatics(StateSink& sink) {
    sink.put("HEIGHT", PortConfig::HEIGHT);
    sink.put("screenWidth", PortConfig::screenWidth);
    sink.put("desktop", PortConfig::desktop);
+   sink.put("savedX", PortConfig::savedX);
+   sink.put("savedY", PortConfig::savedY);
+   sink.put("savedW", PortConfig::savedW);
+   sink.put("savedH", PortConfig::savedH);
 }
 
 void PortConfig::portDumpFields(StateSink& sink) {
