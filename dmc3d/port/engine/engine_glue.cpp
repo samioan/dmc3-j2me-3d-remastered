@@ -7,6 +7,9 @@
 // other threads it starts get one slice per tick (Threads::Services, port.json oracle.threads).
 // l.run() is one frame: logic, repaint + serviceRepaints (the tick), a sleep to the 66 ms frame, then
 // Display.callSerially(this) queues the next frame (the kit's game thread runs queued calls in order).
+// l.r measures the frame from the previous r() call, before its sleep: with no drawing time it sleeps
+// 5 ms and 61 ms in turn, two frames per 66 ms. The phone spent the rest drawing the 3D; port.json
+// oracle.frame_ms 66 gives each painted tick that time, so every frame lasts 66 ms (15 fps).
 // The 3D (Mascot Capsule v3: kit/runtime/micro3d.h) draws at Graphics3D.flush inside paint.
 #include "engine_api.h"
 #include "engine_sched.h"
@@ -58,10 +61,12 @@ void start(std::int64_t randomSeed, bool) {
         return jinstanceof<PortCanvas>(r) || jinstanceof<PortMidlet>(r) || jinstanceof<TimerThread>(r);
     };
     config.recordPaint = [] { return inGameplay(); };
+    config.frameMs = kFrameMs; // port.json oracle.frame_ms: l.r's sleep assumes the phone's drawing time
     sched::install(config);
     sched::setInterpolation(g_options.interpolation);
     portClinitAll();
     PortConfig::screenWidth = g_options.screenWidth; // after the class initializers reset it
+    PortConfig::desktop = g_options.optionsMenu; // PC OPTIONS on the OPTIONS screen (PortMenu)
 #if GAME_INPUT_BUFFER
     PortConfig::inputBuffer = g_options.inputBuffer; // after the class initializers reset it
 #endif

@@ -22,6 +22,7 @@ inline void portClinitAll() {
     l::clinit();
     m::clinit();
     PortConfig::clinit();
+    PortMenu::clinit();
 }
 
 // Runs a started Runnable of the game's (engine_sched's Config::run).
@@ -38,7 +39,7 @@ constexpr bool kShowNotifyAtStart = true;
 // sleep/yield, not at the tick start (sched::Config::inputAtBlock; EngineOracle the same).
 constexpr bool kInputAtBlock = false;
 // port.json oracle.frame_ms: a painted tick lasts at least this many ms (sched::Config::frameMs).
-constexpr int kFrameMs = 0;
+constexpr int kFrameMs = 66;
 
 using PortMidlet = DevilMayCry_J;
 using PortCanvas = l;

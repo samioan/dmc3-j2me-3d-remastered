@@ -7,6 +7,7 @@
 namespace j2me {
 
 struct PortConfig;
+struct PortMenu;
 struct DevilMayCry_J;
 struct a;
 struct b;
@@ -26,9 +27,41 @@ struct PortConfig : Object {
    static inline jint BASE{};
    static inline jint HEIGHT{};
    static inline jint screenWidth{};
+   static inline jboolean desktop{};
    PortConfig();
    static jint ui();
    static void beginFrame(Ref<Graphics> g_);
+   static void worldClip(Ref<Graphics> g_, jint x, jint y, jint w, jint h_);
+   static Arr<jint> backdrop(jint width, jint height);
+   static void clinit();
+   static inline int clinitState_ = 0; // 0 not started, 1 running, 2 done (the JVM's)
+   static void portDumpStatics(StateSink& sink);
+   static void portDumpObjects(StateSink& sink);
+   virtual void portDumpFields(StateSink& sink);
+   virtual void portDumpFieldObjects(StateSink& sink);
+};
+
+struct PortMenu : Object {
+   static inline jint STATE{};
+   static inline Ref<String> ENTRY{};
+   static inline Ref<String> HELP{};
+   static inline jint VISIBLE{};
+   static inline jint TOP{};
+   static inline jint ROW_H{};
+   static inline jint page{};
+   static inline jint row{};
+   static inline jint topRow{};
+   static inline jint scroll{};
+   PortMenu();
+   static jint rows(jint original);
+   static jboolean isRow(jint r);
+   static Arr<Ref<String>> optionRows(Arr<Ref<String>> original);
+   static Arr<Ref<String>> help(Arr<Arr<Ref<String>>> original, jint r);
+   static void open(Ref<l> game);
+   static void back(Ref<l> game);
+   static jint count();
+   static void input(Ref<l> game, jint keys);
+   static void paint(Ref<l> game, Ref<Graphics> g_);
    static void clinit();
    static inline int clinitState_ = 0; // 0 not started, 1 running, 2 done (the JVM's)
    static void portDumpStatics(StateSink& sink);
@@ -898,6 +931,14 @@ struct l : GameCanvas {
    virtual void bd();
    virtual void m_F_Graphics(Ref<Graphics> p1);
    virtual void m_p_V();
+   static jint portMode();
+   virtual void portOpen(jint page);
+   virtual void portLeave(jint row);
+   virtual jint portWidth();
+   virtual void portClear(Ref<Graphics> g_);
+   virtual void portTitle(Ref<Graphics> g_, Ref<String> title);
+   virtual void portBar(Ref<Graphics> g_, jint y);
+   virtual void portText(Ref<Graphics> g_, Ref<String> s, jint x, jint y, jint anchor, jboolean selected);
    virtual void keyPressed(jint p1);
    virtual void keyReleased(jint p1);
    virtual void hideNotify();

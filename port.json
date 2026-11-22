@@ -21,6 +21,7 @@
     "canvas": "l",
     "state": [],
     "threads": "services",
-    "show_notify": true
+    "show_notify": true,
+    "frame_ms": 66
   }
 }

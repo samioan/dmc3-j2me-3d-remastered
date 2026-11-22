@@ -24,19 +24,38 @@ void PortConfig::beginFrame(Ref<Graphics> g_) {
    J2ME_CALL("PortConfig.beginFrame(Ljavax/microedition/lcdui/Graphics;)V");
    jint u = PortConfig::ui();
    if (((u > 0))) {
+      jint color = (g_)->getColor();
       (g_)->translate(u, 0);
       (g_)->setClip(jneg32(u), 0, PortConfig::screenWidth, 320);
       (g_)->setColor(0);
       (g_)->fillRect(jneg32(u), 0, u, 320);
       (g_)->fillRect(240, 0, jsub32(jsub32(PortConfig::screenWidth, 240), u), 320);
       (g_)->setClip(0, 0, 240, 320);
+      (g_)->setColor(color);
    }
+}
+
+void PortConfig::worldClip(Ref<Graphics> g_, jint x, jint y, jint w, jint h_) {
+   J2ME_CALL("PortConfig.worldClip(Ljavax/microedition/lcdui/Graphics;IIII)V");
+   jint u = PortConfig::ui();
+   if (((u > 0))) {
+      (g_)->setClip(jneg32(u), y, PortConfig::screenWidth, h_);
+   } else {
+      (g_)->setClip(x, y, w, h_);
+   }
+}
+
+Arr<jint> PortConfig::backdrop(jint width, jint height) {
+   J2ME_CALL("PortConfig.backdrop(II)[I");
+   jint u = PortConfig::ui();
+   return Arr<jint>::of({(jint)(jneg32(u)), (jint)(0), (jint)(0), (jint)(jadd32(width, u)), (jint)(0), (jint)(0), (jint)(jadd32(width, u)), (jint)(jneg32(height)), (jint)(0), (jint)(jneg32(u)), (jint)(jneg32(height)), (jint)(0)});
 }
 
 void PortConfig::portDumpStatics(StateSink& sink) {
    sink.put("BASE", PortConfig::BASE);
    sink.put("HEIGHT", PortConfig::HEIGHT);
    sink.put("screenWidth", PortConfig::screenWidth);
+   sink.put("desktop", PortConfig::desktop);
 }
 
 void PortConfig::portDumpFields(StateSink& sink) {

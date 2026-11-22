@@ -4,8 +4,12 @@ import javax.microedition.lcdui.Graphics;
  * Desktop configuration, read by the patched game (tools/port_patches.py).
  *
  * The screen is 240x320; the port's logical screen is screenWidth x 320. Every frame keeps the
- * original 240-wide layout (its 3D view included: the FigureLayout centre and the Graphics3D target
- * are the canvas's), translated to the centre of the screen, with black side strips.
+ * original 240-wide layout (menus, HUD, the FigureLayout centre at getWidth() / 2), translated to the
+ * centre of the screen, with black side strips. In a mission the 3D view (the band y 40..220 that
+ * l.m(Graphics) clips to before drawing the world) is widened to the whole screen width: its clip and
+ * the sky backdrop quad (l.m(Graphics3D)) cover the side strips too, and the projection keeps the
+ * phone's scale (kit micro3d: the field of view is the canvas's 240 pixels), so the sides show more of
+ * the room instead of zooming. The game culls nothing by screen position.
  *
  * At screenWidth 240 every helper leaves the drawing as the original, the configuration j2pk oracle
  * compares with the original class files.
@@ -15,6 +19,8 @@ final class PortConfig {
    static final int HEIGHT = 320;
 
    static int screenWidth = BASE;
+   /** The host installed the desktop menus (the PC options entry); never in the oracle's runs. */
+   static boolean desktop;
 
    /** Where the 240-wide layout starts on the screen. */
    static int ui() {
@@ -25,12 +31,31 @@ final class PortConfig {
    static void beginFrame(Graphics g) {
       int u = ui();
       if (u > 0) {
+         // the game's first fillRect (l.m) uses the colour the previous frame left: keep it
+         int color = g.getColor();
          g.translate(u, 0);
          g.setClip(-u, 0, screenWidth, HEIGHT);
          g.setColor(0);
          g.fillRect(-u, 0, u, HEIGHT);
          g.fillRect(BASE, 0, screenWidth - BASE - u, HEIGHT);
          g.setClip(0, 0, BASE, HEIGHT);
+         g.setColor(color);
       }
+   }
+
+   /** l.m(Graphics): the mission's 3D band, (0, 40, 260, 180) on the phone, across the whole screen. */
+   static void worldClip(Graphics g, int x, int y, int w, int h) {
+      int u = ui();
+      if (u > 0) {
+         g.setClip(-u, y, screenWidth, h);
+      } else {
+         g.setClip(x, y, w, h);
+      }
+   }
+
+   /** l.m(Graphics3D): the sky backdrop quad, 0..width on the phone, widened by the side strips. */
+   static int[] backdrop(int width, int height) {
+      int u = ui();
+      return new int[] { -u, 0, 0, width + u, 0, 0, width + u, -height, 0, -u, -height, 0 };
    }
 }

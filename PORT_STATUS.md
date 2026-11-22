@@ -19,8 +19,13 @@ the last `j2pk verify` result, what is open. An agent starting work reads this f
        The screen is the canvas's instance int l.g (5 = mission); oracle.state takes only static ints.
 4. [x] Glue: frames are Display.callSerially calls (the kit runs them on the game thread), 66 ms each;
        `inGameplay()` = screen 5. Downloads (Connector) fail with "network unavailable" on both sides.
-5. [~] Desktop: controls named after the game's actions; the 240 layout centred at any width.
-       Not done: smooth-motion labels (3D frames are recorded as pixels), PC options menu.
+5. [~] Desktop: controls named after the game's actions; PC OPTIONS on the OPTIONS screen (title and
+       pause; tools/port_java/PortMenu.java, sub-page ao 60); widescreen: the 240 layout centred, the
+       mission's 3D band (clip y 40..220) and sky backdrop widened to the whole width, at the phone's
+       projection scale (kit micro3d: field of view from the canvas width, not the widened screen).
+       Frames are 66 ms (port.json oracle.frame_ms 66: l.r measures from before its previous sleep,
+       so with no drawing time it ran two frames per 66 ms).
+       Not done: smooth-motion labels (3D frames are recorded as pixels).
 6. [ ] Release.
 
 ## 3D
@@ -56,7 +61,7 @@ sphere maps and toon shading are not drawn yet.
 ## Last verify
 
 <!-- j2pk:verify -->
-2026-11-22 (kit 7089f1b, after the M3G work): ALL GATES PASS. reference 0 errors; narrowing 9 accepted, 0 new; debug and release ctest 4/4;
-oracle 6 scenarios, 18,000 ticks identical; replay seeds 1 and 3 at base and 570 wide, 0 mismatches
-(seed 3 replays only 421 world ticks); dist built. No hash baseline saved yet.
+2026-11-23 (kit 0c01060; frame_ms 66, PC options,
+widescreen): ALL GATES PASS. reference 0 errors; narrowing 9 accepted, 0 new; debug and release ctest 4/4;
+oracle 6 scenarios, 18,000 ticks identical; replay seeds 1 and 3 at base and 570 wide, 0 mismatches; dist built.
 <!-- /j2pk:verify -->

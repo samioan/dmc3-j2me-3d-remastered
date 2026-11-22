@@ -2564,7 +2564,7 @@ void l::m_m_Graphics3D(Ref<Graphics3D> p1) {
    Ref<l> _self(this);
    Arr<jint> v2 = Arr<jint>::of({(jint)(0), (jint)(0), (jint)(240), (jint)(256)});
    Arr<jint> v3 = Arr<jint>::of({(jint)(160), (jint)(0), (jint)(95), (jint)(95)});
-   Arr<jint> v4 = Arr<jint>::of({(jint)(0), (jint)(0), (jint)(0), (jint)(this->getWidth()), (jint)(0), (jint)(0), (jint)(this->getWidth()), (jint)(jneg32(this->getHeight())), (jint)(0), (jint)(0), (jint)(jneg32(this->getHeight())), (jint)(0)});
+   Arr<jint> v4 = ([&]{ auto _t0 = this->getWidth(); auto _t1 = this->getHeight(); return PortConfig::backdrop(_t0, _t1); }());
    Arr<jint> v5 = Arr<jint>::of({(jint)((v3)[0]), (jint)((v3)[1]), (jint)(jadd32((v3)[0], (v3)[2])), (jint)((v3)[1]), (jint)(jadd32((v3)[0], (v3)[2])), (jint)(jadd32((v3)[1], (v3)[3])), (jint)((v3)[0]), (jint)(jadd32((v3)[1], (v3)[3]))});
    this->l::m_d_v_I(0);
    (l::c_LAffineTrans = this->l::m_a_LAffineTrans_I(4));
@@ -7587,7 +7587,7 @@ void l::m_m_Graphics(Ref<Graphics> p1) {
       }
    }
    (l::a_LGraphics3D)->release(p1);
-   (p1)->setClip(0, 40, 260, 180);
+   PortConfig::worldClip(p1, 0, 40, 260, 180);
    (l::a_LGraphics3D)->bind(p1);
    this->l::m_m_Graphics3D(l::a_LGraphics3D);
    (l::a_LGraphics3D)->flush();
@@ -7718,6 +7718,10 @@ void l::m_m_Graphics(Ref<Graphics> p1) {
 void l::m_a_IDisplayable(jint p1, Ref<Displayable> p2) {
    J2ME_CALL("l.a(ILjavax/microedition/lcdui/Displayable;)V");
    Ref<l> _self(this);
+   if (((((p1 == 1) && (l::b_b == 2)) && (l::ao == 60)))) {
+      PortMenu::back(this);
+      return;
+   }
    if (((p1 == 2))) {
       if ((((l::b_b != 2) && (l::b_b != 4)))) {
          (l::c_b = l::b_b);
@@ -11469,7 +11473,13 @@ void l::m_aH_V() {
    if (((l::ar != 0))) {
       (v2++);
    }
+   (v2 = PortMenu::rows(v2));
    if ((((l::a_Lg)->m_a_i_V() != 0))) {
+      return;
+   }
+   if (((l::ao == 60))) {
+      PortMenu::input(this, ((this)->w_z ? (v1 | 65536) : v1));
+      ((this)->w_z = false);
       return;
    }
    {
@@ -11477,6 +11487,10 @@ void l::m_aH_V() {
          case 0:
             if ((((((v1 & 65536)) != 0) || (this)->w_z))) {
                ((this)->w_z = false);
+               if ((PortMenu::isRow(l::ap))) {
+                  PortMenu::open(this);
+                  return;
+               }
                {
                   switch ((l::ap)) {
                      case 0:
@@ -11785,12 +11799,18 @@ void l::m_aK_V() {
 void l::m_v_Graphics(Ref<Graphics> p1) {
    J2ME_CALL("l.v(Ljavax/microedition/lcdui/Graphics;)V");
    Ref<l> _self(this);
+   if (((l::ao == 60))) {
+      PortMenu::paint(this, p1);
+      return;
+   }
    try {
       Arr<Ref<String>> v2 = Arr<Ref<String>>::of({Ref<String>(jlit(u"")), Ref<String>(((this)->f_ALString)[182]), Ref<String>(((this)->f_ALString)[183]), Ref<String>(((this)->f_ALString)[180]), Ref<String>(((this)->f_ALString)[181]), Ref<String>(jlit(u"")), Ref<String>(jlit(u"")), Ref<String>(jlit(u"")), Ref<String>(((this)->f_ALString)[184]), Ref<String>(((this)->f_ALString)[185]), Ref<String>(jlit(u"")), Ref<String>(jlit(u"")), Ref<String>(jlit(u"")), Ref<String>(jlit(u"")), Ref<String>(jlit(u""))});
       Arr<Arr<Ref<String>>> v3 = Arr<Arr<Ref<String>>>::of({Arr<Ref<String>>::of({Ref<String>(((this)->f_ALString)[116]), Ref<String>(((this)->f_ALString)[100]), Ref<String>(((this)->f_ALString)[141])}), Arr<Ref<String>>(nullptr)});
       Arr<Ref<String>> v4 = Arr<Ref<String>>::of({Ref<String>(((this)->f_ALString)[116]), Ref<String>(((this)->f_ALString)[100]), Ref<String>(((this)->f_ALString)[113]), Ref<String>(nullptr)});
       ((v4)[3] = jcat(jstr(jcat(jstr((((l::C_i == -1) ? Ref<String>(((this)->f_ALString)[101]) : Ref<String>(((this)->f_ALString)[88])))), jstr(((this)->f_ALString)[166]))), jstr(((this)->f_ALString)[93])));
       ((v3)[1] = v4);
+      ((v3)[0] = PortMenu::optionRows((v3)[0]));
+      ((v3)[1] = PortMenu::optionRows((v3)[1]));
       Arr<Ref<String>> v5 = Arr<Ref<String>>::of({Ref<String>(jlit(u"")), Ref<String>(jlit(u""))});
       Arr<Arr<Ref<String>>> v6 = Arr<Arr<Ref<String>>>::of({Arr<Ref<String>>::of({Ref<String>(((this)->f_ALString)[187])}), Arr<Ref<String>>::of({Ref<String>(((this)->f_ALString)[188])}), Arr<Ref<String>>(nullptr), Arr<Ref<String>>(nullptr)});
       Arr<Ref<String>> v7 = jnewarray<Arr<Ref<String>>>(1);
@@ -11808,7 +11828,7 @@ void l::m_v_Graphics(Ref<Graphics> p1) {
       this->l::m_c_Graphics(p1);
       this->l::m_a_GraphicsStringIIIZZ(p1, (v2)[l::ao], 0, 48, 1, true, true);
       if ((((l::ao == 0) || (l::ao == 11)))) {
-         this->l::m_a_GraphicsAStringIIIZI(p1, (v6)[l::ap], jmul32(22, (jadd32(9, (((l::ar == 1) ? 0 : 0))))), 18, 1, true, 0);
+         ([&]{ auto _t0 = p1; auto _t1 = PortMenu::help(v6, l::ap); auto _t2 = jmul32(22, (jadd32(9, (((l::ar == 1) ? 0 : 0))))); auto _t3 = 18; auto _t4 = 1; auto _t5 = true; auto _t6 = 0; return this->l::m_a_GraphicsAStringIIIZI(_t0, _t1, _t2, _t3, _t4, _t5, _t6); }());
       }
       if (((((v9)[l::ao]).length() > 0))) {
          this->l::m_a_GraphicsAStringIIIZI(p1, (v9)[l::ao], jmul32(22, (jadd32(9, (((l::ao == 2) ? 1 : 0))))), 18, 1, true, 0);
@@ -11926,8 +11946,8 @@ void l::m_v_Graphics(Ref<Graphics> p1) {
       if ((((l::ao <= 9) || (l::ao == 11)))) {
          this->l::m_a_GraphicsStringI(p1, ((this)->f_ALString)[111], 0);
       }
-   } catch (JavaThrow& _ex0) {
-      Ref<Exception> e2 = jcaught<Exception>(_ex0);
+   } catch (JavaThrow& _ex7) {
+      Ref<Exception> e2 = jcaught<Exception>(_ex7);
    }
 }
 
@@ -11997,6 +12017,10 @@ void l::m_aL_V() {
 void l::m_d_IDisplayable(jint p1, Ref<Displayable> p2) {
    J2ME_CALL("l.d(ILjavax/microedition/lcdui/Displayable;)V");
    Ref<l> _self(this);
+   if ((((p1 == 1) && (l::ao == 60)))) {
+      PortMenu::back(this);
+      return;
+   }
    if (((p1 == 1))) {
       if ((((l::a_Lg)->m_a_i_V() != 0))) {
          if ((((l::a_Lg)->m_a_i_V() != 1))) {
@@ -14193,6 +14217,55 @@ void l::m_p_V() {
          }
       }
    }
+}
+
+jint l::portMode() {
+   J2ME_CALL("l.portMode()I");
+   return l::ar;
+}
+
+void l::portOpen(jint page) {
+   J2ME_CALL("l.portOpen(I)V");
+   Ref<l> _self(this);
+   this->l::m_g_II(page, 0);
+}
+
+void l::portLeave(jint row) {
+   J2ME_CALL("l.portLeave(I)V");
+   Ref<l> _self(this);
+   (l::ao = 0);
+   (l::ap = row);
+   this->m_c_v_I(0);
+}
+
+jint l::portWidth() {
+   J2ME_CALL("l.portWidth()I");
+   Ref<l> _self(this);
+   return (this)->d_i;
+}
+
+void l::portClear(Ref<Graphics> g_) {
+   J2ME_CALL("l.portClear(Ljavax/microedition/lcdui/Graphics;)V");
+   Ref<l> _self(this);
+   this->l::m_c_Graphics(g_);
+}
+
+void l::portTitle(Ref<Graphics> g_, Ref<String> title) {
+   J2ME_CALL("l.portTitle(Ljavax/microedition/lcdui/Graphics;Ljava/lang/String;)V");
+   Ref<l> _self(this);
+   this->l::m_a_GraphicsStringI(g_, title, 0);
+}
+
+void l::portBar(Ref<Graphics> g_, jint y) {
+   J2ME_CALL("l.portBar(Ljavax/microedition/lcdui/Graphics;I)V");
+   Ref<l> _self(this);
+   this->l::m_d_GraphicsI(g_, y);
+}
+
+void l::portText(Ref<Graphics> g_, Ref<String> s, jint x, jint y, jint anchor, jboolean selected) {
+   J2ME_CALL("l.portText(Ljavax/microedition/lcdui/Graphics;Ljava/lang/String;IIIZ)V");
+   Ref<l> _self(this);
+   ((this)->a_La)->m_a_GraphicsStringIIIIII(g_, s, x, y, (this)->d_i, anchor, 1, (selected ? 0 : 3));
 }
 
 void l::keyPressed(jint p1) {
