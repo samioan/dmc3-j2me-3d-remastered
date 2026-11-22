@@ -56,5 +56,7 @@ sphere maps and toon shading are not drawn yet.
 ## Last verify
 
 <!-- j2pk:verify -->
-(none yet)
+2026-11-22 (kit 7089f1b, after the M3G work): ALL GATES PASS. reference 0 errors; narrowing 9 accepted, 0 new; debug and release ctest 4/4;
+oracle 6 scenarios, 18,000 ticks identical; replay seeds 1 and 3 at base and 570 wide, 0 mismatches
+(seed 3 replays only 421 world ticks); dist built. No hash baseline saved yet.
 <!-- /j2pk:verify -->
