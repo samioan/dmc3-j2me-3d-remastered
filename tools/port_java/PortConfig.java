@@ -27,20 +27,24 @@ final class PortConfig {
       return (screenWidth - BASE) / 2;
    }
 
-   /** Start of l.paint: the layout goes to the middle of the screen, the sides are cleared. */
+   /**
+    * Start of l.paint: the layout goes to the middle of the screen, the sides are cleared. The colour
+    * starts black, as in the fresh Graphics a phone hands paint: the mission's first fillRect (l.m,
+    * the HUD panels around the 3D band) sets no colour and would take the previous frame's last one
+    * (the HUD's light green, red when Dante is hit).
+    */
    static void beginFrame(Graphics g) {
       int u = ui();
       if (u > 0) {
-         // the game's first fillRect (l.m) uses the colour the previous frame left: keep it
-         int color = g.getColor();
          g.translate(u, 0);
          g.setClip(-u, 0, screenWidth, HEIGHT);
          g.setColor(0);
          g.fillRect(-u, 0, u, HEIGHT);
          g.fillRect(BASE, 0, screenWidth - BASE - u, HEIGHT);
          g.setClip(0, 0, BASE, HEIGHT);
-         g.setColor(color);
       }
+
+      g.setColor(0);
    }
 
    /** l.m(Graphics): the mission's 3D band, (0, 40, 260, 180) on the phone, across the whole screen. */

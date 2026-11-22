@@ -24,15 +24,14 @@ void PortConfig::beginFrame(Ref<Graphics> g_) {
    J2ME_CALL("PortConfig.beginFrame(Ljavax/microedition/lcdui/Graphics;)V");
    jint u = PortConfig::ui();
    if (((u > 0))) {
-      jint color = (g_)->getColor();
       (g_)->translate(u, 0);
       (g_)->setClip(jneg32(u), 0, PortConfig::screenWidth, 320);
       (g_)->setColor(0);
       (g_)->fillRect(jneg32(u), 0, u, 320);
       (g_)->fillRect(240, 0, jsub32(jsub32(PortConfig::screenWidth, 240), u), 320);
       (g_)->setClip(0, 0, 240, 320);
-      (g_)->setColor(color);
    }
+   (g_)->setColor(0);
 }
 
 void PortConfig::worldClip(Ref<Graphics> g_, jint x, jint y, jint w, jint h_) {
