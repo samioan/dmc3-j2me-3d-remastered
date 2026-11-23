@@ -119,4 +119,18 @@ final class PortConfig {
       int u = ui();
       return new int[] { -u, 0, 0, width + u, 0, 0, width + u, -height, 0, -u, -height, 0 };
    }
+
+   /**
+    * l.a(Graphics3D, int): the screen-filling quad behind the mission info panel and the red / dark
+    * flash when Dante is hit, { left, right, bottom, top } in view units ({ -620, 620, -800, 800 },
+    * a little wider than the phone's 240 pixels at the projection's scale). Its x extent grows with
+    * the screen width, so the overlay covers the side strips too.
+    */
+   static int[] wideQuad(int[] q) {
+      if (screenWidth > BASE) {
+         q[0] = -((-q[0] * screenWidth + BASE - 1) / BASE);
+         q[1] = (q[1] * screenWidth + BASE - 1) / BASE;
+      }
+      return q;
+   }
 }

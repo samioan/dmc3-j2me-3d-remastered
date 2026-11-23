@@ -24,7 +24,13 @@ the last `j2pk verify` result, what is open. An agent starting work reads this f
        mission's 3D band (clip y 40..220) and sky backdrop widened to the whole width, at the phone's
        projection scale (kit micro3d: field of view from the canvas width, not the widened screen).
        The menu title band, the row bar, the white fade and the mission's overlay flashes (Mascot
-       quads, flushed with the clip widened) span the whole screen.
+       quads, flushed with the clip widened) span the whole screen; the mission info panel's dark
+       backdrop and Dante's red hit flash (l.a(Graphics3D, int), a view-space quad sized for 240)
+       have their quad widened with the screen (PortConfig.wideQuad).
+       HD 3D (kit runtime/hd3d.h, host/win32_d3d11.cpp): the Windows host presents with Direct3D 11
+       and draws the Mascot flushes at the window's resolution with 4x MSAA by default, composed in
+       paint order with the 2D around them (DISPLAY: 3D RESOLUTION, ANTI-ALIASING); GDI if Direct3D
+       is unavailable. Checked with `--shot` against the screen image (mission, info panel, hit flash).
        Frames are 66 ms (port.json oracle.frame_ms 66: l.r measures from before its previous sleep,
        so with no drawing time it ran two frames per 66 ms).
        Not done: smooth-motion labels (3D frames are recorded as pixels).
@@ -63,7 +69,8 @@ sphere maps and toon shading are not drawn yet.
 ## Last verify
 
 <!-- j2pk:verify -->
-2026-11-23 (kit 0c01060; frame_ms 66, PC options,
-widescreen): ALL GATES PASS. reference 0 errors; narrowing 9 accepted, 0 new; debug and release ctest 4/4;
-oracle 6 scenarios, 18,000 ticks identical; replay seeds 1 and 3 at base and 570 wide, 0 mismatches; dist built.
+2026-11-23 (kit d2a43d6, HD 3D; frame_ms 66, PC options, widescreen, info panel and hit
+flash quad widened): ALL GATES PASS. reference 0 errors; narrowing 9 accepted, 0 new; debug and release
+ctest 5/5 (hd3d_capture added); oracle 6 scenarios, 18,000 ticks identical; replay seeds 1 and 3 at base
+and 570 wide, 0 mismatches; dist built.
 <!-- /j2pk:verify -->

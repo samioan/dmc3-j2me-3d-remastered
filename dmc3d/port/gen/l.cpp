@@ -1636,7 +1636,7 @@ void l::m_a_Graphics3DI(Ref<Graphics3D> p1, jint p2) {
    (((this)->a_ALAffineTrans)[0])->multiply(l::a_LAffineTrans, ((this)->a_ALAffineTrans)[1]);
    (l::a_LFigureLayout)->setAffineTrans(((this)->a_ALAffineTrans)[0]);
    Arr<jint> v7{};
-   Arr<Ref<Vector3D>> v6 = Arr<Ref<Vector3D>>::of({Ref<Vector3D>(([&]{ auto _t0 = (((v7 = Arr<jint>::of({(jint)(-620), (jint)(620), (jint)(-800), (jint)(800)}))))[0]; auto _t1 = (v7)[2]; auto _t2 = -50; return jnew<Vector3D>(_t0, _t1, _t2); }())), Ref<Vector3D>(jnew<Vector3D>((v7)[1], (v7)[2], -50)), Ref<Vector3D>(jnew<Vector3D>((v7)[1], (v7)[3], -50)), Ref<Vector3D>(jnew<Vector3D>((v7)[0], (v7)[3], -50))});
+   Arr<Ref<Vector3D>> v6 = Arr<Ref<Vector3D>>::of({Ref<Vector3D>(([&]{ auto _t0 = (((v7 = PortConfig::wideQuad(Arr<jint>::of({(jint)(-620), (jint)(620), (jint)(-800), (jint)(800)})))))[0]; auto _t1 = (v7)[2]; auto _t2 = -50; return jnew<Vector3D>(_t0, _t1, _t2); }())), Ref<Vector3D>(jnew<Vector3D>((v7)[1], (v7)[2], -50)), Ref<Vector3D>(jnew<Vector3D>((v7)[1], (v7)[3], -50)), Ref<Vector3D>(jnew<Vector3D>((v7)[0], (v7)[3], -50))});
    Arr<jint> v8 = Arr<jint>::of({(jint)(((v6)[0])->x), (jint)(((v6)[0])->y), (jint)(((v6)[0])->z), (jint)(((v6)[1])->x), (jint)(((v6)[1])->y), (jint)(((v6)[1])->z), (jint)(((v6)[2])->x), (jint)(((v6)[2])->y), (jint)(((v6)[2])->z), (jint)(((v6)[3])->x), (jint)(((v6)[3])->y), (jint)(((v6)[3])->z)});
    Arr<Arr<jint>> v9 = Arr<Arr<jint>>::of({Arr<jint>::of({(jint)(16711680)}), Arr<jint>::of({(jint)(11141120)}), Arr<jint>(jnewarray<Arr<jint>>(1)), Arr<jint>::of({(jint)(16775065)}), Arr<jint>::of({(jint)(16773632)}), Arr<jint>::of({(jint)(7196662)}), Arr<jint>::of({(jint)(44783)})});
    Arr<jint> v10 = Arr<jint>::of({(jint)(67110944)});

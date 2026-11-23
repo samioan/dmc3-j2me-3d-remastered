@@ -55,6 +55,10 @@ PORT_PATCHES: list[tuple[str, str, str, int]] = [
      "            this.a(a_LGraphics3D, ae++, 10, 0, true, true, true);\n\n            if (ae >= 10) {\n"
      "                af = 1;\n                this.a_v(5, 9);\n            }\n        }\n\n"
      "        PortConfig.wideClip(p1);\n        a_LGraphics3D.flush();\n        PortConfig.restoreClip(p1);\n", 1),
+    # the info panel's dark backdrop and Dante's hit flash (l.a(Graphics3D, int)): one view-space quad
+    # sized for the phone's width, widened with the screen
+    ("l.java", "new Vector3D((v7 = new int[] { -620, 620, -800, 800 })[0], v7[2], -50)",
+     "new Vector3D((v7 = PortConfig.wideQuad(new int[] { -620, 620, -800, 800 }))[0], v7[2], -50)", 1),
     ("l.java", "            this.a(a_LGraphics3D, 2);\n            a_LGraphics3D.flush();\n",
      "            this.a(a_LGraphics3D, 2);\n            PortConfig.wideClip(p1);\n            a_LGraphics3D.flush();\n"
      "            PortConfig.restoreClip(p1);\n", 1),

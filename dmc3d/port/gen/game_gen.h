@@ -43,6 +43,7 @@ struct PortConfig : Object {
    static jint full(jint width);
    static void barBlock(Ref<Graphics> g_, jint i_, jint y);
    static Arr<jint> backdrop(jint width, jint height);
+   static Arr<jint> wideQuad(Arr<jint> q);
    static void clinit();
    static inline int clinitState_ = 0; // 0 not started, 1 running, 2 done (the JVM's)
    static void portDumpStatics(StateSink& sink);

@@ -98,6 +98,15 @@ Arr<jint> PortConfig::backdrop(jint width, jint height) {
    return Arr<jint>::of({(jint)(jneg32(u)), (jint)(0), (jint)(0), (jint)(jadd32(width, u)), (jint)(0), (jint)(0), (jint)(jadd32(width, u)), (jint)(jneg32(height)), (jint)(0), (jint)(jneg32(u)), (jint)(jneg32(height)), (jint)(0)});
 }
 
+Arr<jint> PortConfig::wideQuad(Arr<jint> q) {
+   J2ME_CALL("PortConfig.wideQuad([I)[I");
+   if (((PortConfig::screenWidth > 240))) {
+      ((q)[0] = jneg32((((jsub32(jadd32(jmul32(jneg32((q)[0]), PortConfig::screenWidth), 240), 1)) / 240))));
+      ((q)[1] = ((jsub32(jadd32(jmul32((q)[1], PortConfig::screenWidth), 240), 1)) / 240));
+   }
+   return q;
+}
+
 void PortConfig::portDumpStatics(StateSink& sink) {
    sink.put("BASE", PortConfig::BASE);
    sink.put("HEIGHT", PortConfig::HEIGHT);
