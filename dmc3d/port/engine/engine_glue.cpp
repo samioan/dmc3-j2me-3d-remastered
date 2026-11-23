@@ -135,7 +135,13 @@ bool inGameplay() {
     PortCanvas* c = g_started ? canvas() : nullptr;
     return c != nullptr && c->g_i == 5;
 }
-int inputContext() { return inGameplay() ? 1 : 0; }
+// 1 in play; 0 in menus and the mission's prompts that wait for SELECT (l.b_b 3 and 4 the mission
+// info, 8 "Continue?", 11 and 12 press any key), where game_input.h's JUMP confirms.
+int inputContext() {
+    if (!inGameplay()) return 0;
+    const int sub = PortCanvas::b_b;
+    return sub == 3 || sub == 4 || sub == 8 || sub == 11 || sub == 12 ? 0 : 1;
+}
 
 std::uint64_t stateHash() {
     StateSink sink;

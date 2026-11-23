@@ -23,6 +23,8 @@ the last `j2pk verify` result, what is open. An agent starting work reads this f
        Players and never restarts the music after an effect, as the K800i mixed them; WAV has its own
        channel on both sides, so an effect no longer stops the music (Windows and SDL hosts; Android
        still has one player).
+       Gamepad defaults follow DMC3 on the PS2 (game_input.h): Y sword, X gun, A jump (confirm in
+       menus and the mission's prompts: inputContext 0 for l.b_b 3, 4, 8, 11, 12), B style, RB dodge.
 5. [~] Desktop: controls named after the game's actions; PC OPTIONS on the OPTIONS screen (title and
        pause; tools/port_java/PortMenu.java, sub-page ao 60); widescreen: the 240 layout centred, the
        mission's 3D band (clip y 40..220) and sky backdrop widened to the whole width, at the phone's
