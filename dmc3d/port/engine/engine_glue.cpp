@@ -62,6 +62,7 @@ void start(std::int64_t randomSeed, bool) {
     };
     config.recordPaint = [] { return inGameplay(); };
     config.frameMs = kFrameMs; // port.json oracle.frame_ms: l.r's sleep assumes the phone's drawing time
+    config.audioMixed = kAudioMixed; // port.json oracle.audio "mixed": c keeps the MIDI music playing under WAV effects
     sched::install(config);
     sched::setInterpolation(g_options.interpolation);
     portClinitAll();

@@ -19,6 +19,10 @@ the last `j2pk verify` result, what is open. An agent starting work reads this f
        The screen is the canvas's instance int l.g (5 = mission); oracle.state takes only static ints.
 4. [x] Glue: frames are Display.callSerially calls (the kit runs them on the game thread), 66 ms each;
        `inGameplay()` = screen 5. Downloads (Connector) fail with "network unavailable" on both sides.
+       Audio "mixed" (port.json oracle.audio): `c` keeps MIDI music and WAV effects in separate
+       Players and never restarts the music after an effect, as the K800i mixed them; WAV has its own
+       channel on both sides, so an effect no longer stops the music (Windows and SDL hosts; Android
+       still has one player).
 5. [~] Desktop: controls named after the game's actions; PC OPTIONS on the OPTIONS screen (title and
        pause; tools/port_java/PortMenu.java, sub-page ao 60); widescreen: the 240 layout centred, the
        mission's 3D band (clip y 40..220) and sky backdrop widened to the whole width, at the phone's
@@ -69,8 +73,8 @@ sphere maps and toon shading are not drawn yet.
 ## Last verify
 
 <!-- j2pk:verify -->
-2026-11-23 (kit d2a43d6, HD 3D; frame_ms 66, PC options, widescreen, info panel and hit
-flash quad widened): ALL GATES PASS. reference 0 errors; narrowing 9 accepted, 0 new; debug and release
-ctest 5/5 (hd3d_capture added); oracle 6 scenarios, 18,000 ticks identical; replay seeds 1 and 3 at base
-and 570 wide, 0 mismatches; dist built.
+2026-11-23 (kit 940a468; frame_ms 66, audio mixed, PC options, widescreen,
+HD 3D): ALL GATES PASS. reference 0 errors; narrowing 9 accepted, 0 new; debug and release ctest 5/5;
+oracle 6 scenarios, 18,000 ticks identical; replay seeds 1 and 3 at base and 570 wide (2157 and 410
+world ticks), 0 mismatches; dist built.
 <!-- /j2pk:verify -->

@@ -22,6 +22,7 @@
     "state": [],
     "threads": "services",
     "show_notify": true,
-    "frame_ms": 66
+    "frame_ms": 66,
+    "audio": "mixed"
   }
 }

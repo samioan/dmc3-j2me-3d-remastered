@@ -40,6 +40,8 @@ constexpr bool kShowNotifyAtStart = true;
 constexpr bool kInputAtBlock = false;
 // port.json oracle.frame_ms: a painted tick lasts at least this many ms (sched::Config::frameMs).
 constexpr int kFrameMs = 66;
+// port.json oracle.audio "mixed": WAV on its own channel beside the music (sched::Config::audioMixed).
+constexpr bool kAudioMixed = true;
 
 using PortMidlet = DevilMayCry_J;
 using PortCanvas = l;
