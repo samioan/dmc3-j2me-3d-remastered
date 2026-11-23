@@ -27,6 +27,18 @@ launcher's choices (launcher.cfg), settings and saves are never touched.
 bin\dmc3d.exe is the game itself and can be started directly too (--jar FILE,
 or a .jar next to it). Press F1 in the game for the controls.
 
+Controls
+--------
+Keyboard: move arrows / WASD, sword Space / J / Ctrl, gun K, jump L / Shift,
+style U, dodge I, confirm Enter, options Esc, mission info / retry Tab.
+Gamepad (as Devil May Cry 3 on the PlayStation 2): Y sword, X gun, A jump and
+confirm, B style, RB dodge, Start options, Back mission info.
+Everything is rebindable in OPTIONS > PC OPTIONS (title screen and pause menu),
+which also has the width, frame rate, 3D resolution and anti-aliasing.
+
+Shortcuts: F1 help, F3 fps counter, F6 mute, F8 width, F9 frame rate,
+F10 smooth motion, F11 or Alt+Enter fullscreen.
+
 Files
 -----
 Settings and saves live in %LOCALAPPDATA%\DevilMayCry3D. A settings.ini placed next to

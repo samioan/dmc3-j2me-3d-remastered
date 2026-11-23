@@ -40,7 +40,11 @@ the last `j2pk verify` result, what is open. An agent starting work reads this f
        Frames are 66 ms (port.json oracle.frame_ms 66: l.r measures from before its previous sleep,
        so with no drawing time it ran two frames per 66 ms).
        Not done: smooth-motion labels (3D frames are recorded as pixels).
-6. [ ] Release.
+6. [x] Release: v1.0.0 (2026-11-23). Repository samioan/dmc3-j2me-3d-remastered (the launcher's
+       update source, dmc3d/port/CMakeLists.txt); launcher banner, icon and .github/social-preview.jpg
+       from the owner's key art (tools/make_art.py). The kit submodule (samioan/j2me-port-kit) is
+       private, so GitHub Actions cannot check it out: CI and the release workflow fail until it is
+       public or the workflows get a token; the v1.0.0 package is built locally (build_dist.bat).
 
 ## 3D
 
@@ -66,7 +70,6 @@ sphere maps and toon shading are not drawn yet.
 - `game_input.h`: the game's controls.
 - `engine_glue.cpp`: font sizes, which Runnables exist (config.run), inGameplay().
 - `tools/scenarios.py`: a boot sequence that reaches gameplay.
-- `launcher/assets/`: real banner and icon (the generated ones are placeholders).
 - Linux / macOS / PS Vita (optional, kit/docs/references/linux-macos-vita.md): `j2pk desktop`,
   `j2pk vita`; port.json `vita_title_id` and `<id>/port/vita/sce_sys` LiveArea images before sharing a VPK.
 - Android (optional, kit/docs/references/android.md): `j2pk android`; the touch buttons
@@ -75,8 +78,15 @@ sphere maps and toon shading are not drawn yet.
 ## Last verify
 
 <!-- j2pk:verify -->
-2026-11-23 (kit 940a468; frame_ms 66, audio mixed, PC options, widescreen,
-HD 3D): ALL GATES PASS. reference 0 errors; narrowing 9 accepted, 0 new; debug and release ctest 5/5;
-oracle 6 scenarios, 18,000 ticks identical; replay seeds 1 and 3 at base and 570 wide (2157 and 410
-world ticks), 0 mismatches; dist built.
+| Gate | Result | When | Last line |
+|---|---|---|---|
+| reference | ok | 2026-11-23 10:12 | compile check: OK (0 errors) |
+| narrowing | ok | 2026-11-23 10:12 | dmc3d: 9 finding(s), 9 accepted, 0 new |
+| translate | ok | 2026-11-23 10:12 | wrote 0 of 18 files -> dmc3d\port\gen |
+| hash | ok | 2026-11-23 10:12 | no baseline yet (j2pk verify --stages hash --save-baseline) |
+| debug | ok | 2026-11-23 10:12 | 100% tests passed out of 5 / Total Test time (real) =   2.56 sec |
+| release | ok | 2026-11-23 10:12 | 100% tests passed out of 5 / Total Test time (real) =   0.15 sec |
+| oracle | ok | 2026-11-23 10:12 | engine equivalence: 18000 ticks, 6 scenario(s), all state fingerprints identical |
+| replay | ok | 2026-11-23 10:13 | replay: 410 world ticks reproduced exactly at alpha 1, 0 mismatches, 1230 in-between frames |
+| dist | ok | 2026-11-23 10:13 | Built 0.0.0-local into C:\Users\Admin\Desktop\Projects\devil-may-cry-3d-remastered\dmc3d\port\dist\  |
 <!-- /j2pk:verify -->
