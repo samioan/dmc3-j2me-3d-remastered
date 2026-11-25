@@ -739,12 +739,14 @@ void l::m_a_Graphics(Ref<Graphics> p1) {
 void l::m_b_Graphics(Ref<Graphics> p1) {
    J2ME_CALL("l.b(Ljavax/microedition/lcdui/Graphics;)V");
    Ref<l> _self(this);
+   PortConfig::wideClip(p1);
    if ((((this)->aQ != 0))) {
-      ((this)->a_La)->m_a_GraphicsStringIIIIII(p1, ((this)->f_ALString)[jsub32((this)->aQ, 1)], 2, jadd32(jsub32((this)->e_i, 16), 1), 0, 4, 1, 0);
+      ([&]{ auto _t0 = (this)->a_La; auto _t1 = p1; auto _t2 = ((this)->f_ALString)[jsub32((this)->aQ, 1)]; auto _t3 = jadd32(PortConfig::left(), 2); auto _t4 = jadd32(jsub32((this)->e_i, 16), 1); auto _t5 = 0; auto _t6 = 4; auto _t7 = 1; auto _t8 = 0; return _t0->m_a_GraphicsStringIIIIII(_t1, _t2, _t3, _t4, _t5, _t6, _t7, _t8); }());
    }
    if ((((this)->aR != 0))) {
-      ((this)->a_La)->m_a_GraphicsStringIIIIII(p1, ((this)->f_ALString)[jsub32((this)->aR, 1)], jsub32((this)->d_i, 2), jadd32(jsub32((this)->e_i, 16), 1), 0, 8, 1, 0);
+      ([&]{ auto _t9 = (this)->a_La; auto _t10 = p1; auto _t11 = ((this)->f_ALString)[jsub32((this)->aR, 1)]; auto _t12 = jsub32(PortConfig::right((this)->d_i), 2); auto _t13 = jadd32(jsub32((this)->e_i, 16), 1); auto _t14 = 0; auto _t15 = 8; auto _t16 = 1; auto _t17 = 0; return _t9->m_a_GraphicsStringIIIIII(_t10, _t11, _t12, _t13, _t14, _t15, _t16, _t17); }());
    }
+   PortConfig::restoreClip(p1);
 }
 
 void l::m_s_V() {
@@ -1351,7 +1353,7 @@ Arr<Ref<String>> l::m_a_ALString_V() {
 void l::m_f_Graphics(Ref<Graphics> p1) {
    J2ME_CALL("l.f(Ljavax/microedition/lcdui/Graphics;)V");
    Ref<l> _self(this);
-   Arr<Arr<jint>> v2 = Arr<Arr<jint>>::of({Arr<jint>::of({(jint)(36), (jint)(16), (jint)(108), (jint)(5), (jint)(3), (jint)(1)}), Arr<jint>::of({(jint)(21), (jint)(248), (jint)(198), (jint)(4), (jint)(2), (jint)(0)})});
+   Arr<Arr<jint>> v2 = Arr<Arr<jint>>::of({Arr<jint>::of({(jint)(jadd32(36, PortConfig::hudLeft())), (jint)(16), (jint)(108), (jint)(5), (jint)(3), (jint)(1)}), Arr<jint>::of({(jint)(21), (jint)(248), (jint)(198), (jint)(4), (jint)(2), (jint)(0)})});
    jint v3 = jdiv32(jmul32(((l::m_AAi)[0])[2], ((v2)[0])[2]), ((l::m_AAi)[0])[3]);
    jint v4 = Math::abs(jsub32((l::s_i % 21), 10));
    if (((v3 < (jmul32(((v2)[0])[2], 2) / 10)))) {
@@ -1369,8 +1371,10 @@ void l::m_f_Graphics(Ref<Graphics> p1) {
       (p1)->setColor(((((l::a_Lm)->a_Ab)[6] == 7) ? this->l::m_a_i_IIII(16777215, 12422335, v4, 10) : 13893561));
       (p1)->fillRect(((v2)[0])[0], jadd32(((v2)[0])[1], 2), v3, ((v2)[0])[5]);
    }
+   jint portHud = this->portHudMark();
    this->l::m_e_v_I(15);
    this->l::m_e_v_I(16);
+   this->portShiftHud(portHud, PortConfig::hudLeft());
    if ((((l::J_Ai)[0] != -1))) {
       jint v17 = jdiv32(jmul32(((l::m_AAi)[1])[2], ((v2)[1])[2]), ((l::m_AAi)[1])[3]);
       (p1)->setColor(11141120);
@@ -1442,7 +1446,7 @@ void l::m_i_Graphics(Ref<Graphics> p1) {
    Ref<l> _self(this);
    this->l::m_a_III(jadd32(85, (((this)->a_Lh)->e_Ab)[1]), 8, 262);
    this->l::m_a_III(jadd32(88, (((this)->a_Lh)->e_Ab)[2]), 48, 262);
-   (p1)->drawRegion(l::f_LImage, 0, jmul32((((this)->a_Lh)->e_Ab)[0], 40), 100, 40, 0, jsub32((this)->d_i, 100), 260, 20);
+   ([&]{ auto _t0 = p1; auto _t1 = l::f_LImage; auto _t2 = 0; auto _t3 = jmul32((((this)->a_Lh)->e_Ab)[0], 40); auto _t4 = 100; auto _t5 = 40; auto _t6 = 0; auto _t7 = jsub32(PortConfig::right((this)->d_i), 100); auto _t8 = 260; auto _t9 = 20; return _t0->drawRegion(_t1, _t2, _t3, _t4, _t5, _t6, _t7, _t8, _t9); }());
 }
 
 void l::m_j_Graphics(Ref<Graphics> p1) {
@@ -7572,13 +7576,19 @@ void l::m_m_Graphics(Ref<Graphics> p1) {
    if ((((l::t_i == 0) && (l::w_i == 0)))) {
       if (((l::b_b == 0))) {
          if (((l::M_i < 0))) {
+            PortConfig::wideClip(p1);
             this->l::m_f_Graphics(p1);
+            jint portHud = this->portHudMark();
             this->l::m_g_Graphics(p1);
+            this->portShiftHud(portHud, PortConfig::hudRight());
+            (portHud = this->portHudMark());
             this->l::m_h_Graphics(p1);
             this->l::m_j_Graphics(p1);
             this->l::m_i_Graphics(p1);
+            this->portShiftHud(portHud, PortConfig::hudLeft());
             this->l::m_n_Graphics3D(l::a_LGraphics3D);
             (l::a_LGraphics3D)->flush();
+            PortConfig::restoreClip(p1);
          }
       } else if (((l::b_b == 3))) {
          if ((((l::s_i % 15) < 10))) {
@@ -7617,7 +7627,11 @@ void l::m_m_Graphics(Ref<Graphics> p1) {
    this->l::m_j_Graphics3D(l::a_LGraphics3D);
    (l::a_LGraphics3D)->flush();
    if ((((l::t_i == 0) && (l::w_i == 0)))) {
+      jint portRank = this->portHudMark();
+      (p1)->translate(PortConfig::hudRight(), 0);
       this->l::m_k_Graphics(p1);
+      (p1)->translate(jneg32(PortConfig::hudRight()), 0);
+      this->portShiftHud(portRank, PortConfig::hudRight());
       this->l::m_n_Graphics3D(l::a_LGraphics3D);
       (l::a_LGraphics3D)->flush();
    }
@@ -9876,8 +9890,10 @@ void l::m_p_Graphics(Ref<Graphics> p1) {
          this->l::m_a_GraphicsStringIIIZZ(p1, ((this)->b_ALString)[v2], jadd32(40, ((this)->m_Ab)[v2]), v3, 0, false, (v2 == (this)->a_b));
       }
    }
-   ((this)->a_La)->m_a_GraphicsStringIIIIII(p1, (((this)->a_AALString)[(this)->a_b])[2], 2, jsub32((this)->e_i, 16), 0, 4, 1, 0);
-   ((this)->a_La)->m_a_GraphicsStringIIIIII(p1, (((this)->a_AALString)[(this)->a_b])[1], jsub32((this)->d_i, 2), jsub32((this)->e_i, 16), 0, 8, 1, 0);
+   PortConfig::wideClip(p1);
+   ([&]{ auto _t0 = (this)->a_La; auto _t1 = p1; auto _t2 = (((this)->a_AALString)[(this)->a_b])[2]; auto _t3 = jadd32(PortConfig::left(), 2); auto _t4 = jsub32((this)->e_i, 16); auto _t5 = 0; auto _t6 = 4; auto _t7 = 1; auto _t8 = 0; return _t0->m_a_GraphicsStringIIIIII(_t1, _t2, _t3, _t4, _t5, _t6, _t7, _t8); }());
+   ([&]{ auto _t9 = (this)->a_La; auto _t10 = p1; auto _t11 = (((this)->a_AALString)[(this)->a_b])[1]; auto _t12 = jsub32(PortConfig::right((this)->d_i), 2); auto _t13 = jsub32((this)->e_i, 16); auto _t14 = 0; auto _t15 = 8; auto _t16 = 1; auto _t17 = 0; return _t9->m_a_GraphicsStringIIIIII(_t10, _t11, _t12, _t13, _t14, _t15, _t16, _t17); }());
+   PortConfig::restoreClip(p1);
 }
 
 void l::m_q_Graphics(Ref<Graphics> p1) {
@@ -14236,6 +14252,23 @@ void l::m_p_V() {
 jint l::portMode() {
    J2ME_CALL("l.portMode()I");
    return l::ar;
+}
+
+jint l::portHudMark() {
+   J2ME_CALL("l.portHudMark()I");
+   Ref<l> _self(this);
+   return l::r_i;
+}
+
+void l::portShiftHud(jint from, jint dx) {
+   J2ME_CALL("l.portShiftHud(II)V");
+   Ref<l> _self(this);
+   {
+      jint i_ = from;
+      for (; (i_ < l::r_i); (i_++)) {
+         (((l::l_AAi)[i_])[4] = ((jint)(jadd32(((l::l_AAi)[i_])[4], dx))));
+      }
+   }
 }
 
 void l::portOpen(jint page) {

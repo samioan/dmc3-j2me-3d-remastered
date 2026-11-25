@@ -39,6 +39,8 @@ struct PortConfig : Object {
    static void wideClip(Ref<Graphics> g_);
    static void restoreClip(Ref<Graphics> g_);
    static jint left();
+   static jint hudLeft();
+   static jint hudRight();
    static jint right(jint width);
    static jint full(jint width);
    static void barBlock(Ref<Graphics> g_, jint i_, jint y);
@@ -943,6 +945,8 @@ struct l : GameCanvas {
    virtual void m_F_Graphics(Ref<Graphics> p1);
    virtual void m_p_V();
    static jint portMode();
+   virtual jint portHudMark();
+   virtual void portShiftHud(jint from, jint dx);
    virtual void portOpen(jint page);
    virtual void portLeave(jint row);
    virtual jint portWidth();

@@ -86,6 +86,16 @@ final class PortConfig {
       return -ui();
    }
 
+   /** The mission HUD's left-column shift: to the screen's left edge (0 on the phone). */
+   static int hudLeft() {
+      return -ui();
+   }
+
+   /** The mission HUD's right-column shift: to the screen's right edge (0 on the phone). */
+   static int hudRight() {
+      return ui();
+   }
+
    /** The screen's right edge for a layout edge at width (width on the phone). */
    static int right(int width) {
       return width + ui();

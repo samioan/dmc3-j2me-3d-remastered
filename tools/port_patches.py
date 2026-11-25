@@ -71,6 +71,51 @@ PORT_PATCHES: list[tuple[str, str, str, int]] = [
     ("l.java", "                this.a(a_LGraphics3D, m_AAi[0][37] != 1 ? 1 : 0);\n                a_LGraphics3D.flush();\n",
      "                this.a(a_LGraphics3D, m_AAi[0][37] != 1 ? 1 : 0);\n                PortConfig.wideClip(p1);\n"
      "                a_LGraphics3D.flush();\n                PortConfig.restoreClip(p1);\n", 1),
+    # ---- widescreen: the mission HUD goes to the screen's edges (PortConfig.hudLeft / hudRight, 0 on
+    # the phone). Its sprites are queued in l_AAi (x in [4]) and drawn by l.n(Graphics3D) in one
+    # flush; portShiftHud moves the entries queued since a mark. Left: Dante's health bar (l.f, its
+    # fill and frame sprites 15, 16; the boss bar at the bottom stays centred), the weapons
+    # (l.i sprites) and the counters beside them (l.h, l.j). Right: the red orbs (l.g), the style
+    # portrait (l.i's drawRegion) and the style rank meter (l.k).
+    ("l.java", "        int[][] v2 = new int[][] { { 36, 16, 108, 5, 3, 1 }",
+     "        int[][] v2 = new int[][] { { 36 + PortConfig.hudLeft(), 16, 108, 5, 3, 1 }", 1),
+    ("l.java", "        this.e_v(15);\n        this.e_v(16);\n",
+     "        int portHud = this.portHudMark();\n        this.e_v(15);\n        this.e_v(16);\n"
+     "        this.portShiftHud(portHud, PortConfig.hudLeft());\n", 1),
+    ("l.java", "            this.d_i - 100,\n", "            PortConfig.right(this.d_i) - 100,\n", 1),
+    ("l.java", "                    this.f(p1);\n                    this.g(p1);\n                    this.h(p1);\n"
+               "                    this.j(p1);\n                    this.i(p1);\n"
+               "                    this.n(a_LGraphics3D);\n                    a_LGraphics3D.flush();\n",
+     "                    PortConfig.wideClip(p1);\n                    this.f(p1);\n"
+     "                    int portHud = this.portHudMark();\n                    this.g(p1);\n"
+     "                    this.portShiftHud(portHud, PortConfig.hudRight());\n"
+     "                    portHud = this.portHudMark();\n                    this.h(p1);\n"
+     "                    this.j(p1);\n                    this.i(p1);\n"
+     "                    this.portShiftHud(portHud, PortConfig.hudLeft());\n"
+     "                    this.n(a_LGraphics3D);\n                    a_LGraphics3D.flush();\n"
+     "                    PortConfig.restoreClip(p1);\n", 1),
+    ("l.java", "            this.k(p1);\n",
+     "            int portRank = this.portHudMark();\n            p1.translate(PortConfig.hudRight(), 0);\n"
+     "            this.k(p1);\n            p1.translate(-PortConfig.hudRight(), 0);\n"
+     "            this.portShiftHud(portRank, PortConfig.hudRight());\n", 1),
+    # ---- widescreen: the softkey labels (l.b(Graphics) on every screen, and the language screen's
+    # pair in l.p) in the screen's bottom corners, 2 pixels in as on the phone
+    ("l.java", "        if (this.aQ != 0) {\n"
+               "            this.a_La.a(p1, this.f_ALString[this.aQ - 1], 2, this.e_i - 16 + 1, 0, 4, 1, 0);\n"
+               "        }\n        if (this.aR != 0) {\n"
+               "            this.a_La.a(p1, this.f_ALString[this.aR - 1], this.d_i - 2, this.e_i - 16 + 1, 0, 8, 1, 0);\n"
+               "        }\n",
+     "        PortConfig.wideClip(p1);\n        if (this.aQ != 0) {\n"
+     "            this.a_La.a(p1, this.f_ALString[this.aQ - 1], PortConfig.left() + 2, this.e_i - 16 + 1, 0, 4, 1, 0);\n"
+     "        }\n        if (this.aR != 0) {\n"
+     "            this.a_La.a(p1, this.f_ALString[this.aR - 1], PortConfig.right(this.d_i) - 2, this.e_i - 16 + 1, 0, 8, 1, 0);\n"
+     "        }\n        PortConfig.restoreClip(p1);\n", 1),
+    ("l.java", "        this.a_La.a(p1, this.a_AALString[this.a_b][2], 2, this.e_i - 16, 0, 4, 1, 0);\n"
+               "        this.a_La.a(p1, this.a_AALString[this.a_b][1], this.d_i - 2, this.e_i - 16, 0, 8, 1, 0);\n",
+     "        PortConfig.wideClip(p1);\n"
+     "        this.a_La.a(p1, this.a_AALString[this.a_b][2], PortConfig.left() + 2, this.e_i - 16, 0, 4, 1, 0);\n"
+     "        this.a_La.a(p1, this.a_AALString[this.a_b][1], PortConfig.right(this.d_i) - 2, this.e_i - 16, 0, 8, 1, 0);\n"
+     "        PortConfig.restoreClip(p1);\n", 1),
     # ---- PC OPTIONS (tools/port_java/PortMenu.java): one more row on the OPTIONS screen (l.v / l.aH,
     # sub-page ao 0) with the desktop menus, opening the PortMenu screen as sub-page 60
     ("l.java", "        int v2 = 3;\n        if (ar != 0) {\n            v2++;\n        }\n"
@@ -101,6 +146,9 @@ PORT_PATCHES: list[tuple[str, str, str, int]] = [
     # PortMenu's access to the canvas (helpers only; no field is added)
     ("l.java", "    protected void keyPressed(int p1) {\n",
      "    static int portMode() {\n        return ar;\n    }\n\n"
+     "    final int portHudMark() {\n        return r_i;\n    }\n\n"
+     "    final void portShiftHud(int from, int dx) {\n        for (int i = from; i < r_i; i++) {\n"
+     "            l_AAi[i][4] += dx;\n        }\n    }\n\n"
      "    final void portOpen(int page) {\n        this.g(page, 0);\n    }\n\n"
      "    final void portLeave(int row) {\n        ao = 0;\n        ap = row;\n        this.c_v(0);\n    }\n\n"
      "    final int portWidth() {\n        return this.d_i;\n    }\n\n"

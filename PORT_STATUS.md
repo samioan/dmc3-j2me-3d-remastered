@@ -33,6 +33,12 @@ the last `j2pk verify` result, what is open. An agent starting work reads this f
        quads, flushed with the clip widened) span the whole screen; the mission info panel's dark
        backdrop and Dante's red hit flash (l.a(Graphics3D, int), a view-space quad sized for 240)
        have their quad widened with the screen (PortConfig.wideQuad).
+       The mission HUD goes to the screen's edges (PortConfig.hudLeft / hudRight, 0 at 240): left
+       column Dante's health bar, the weapons and the counters beside them (l.f, l.i, l.h, l.j);
+       right column the red orbs, the style portrait and the style rank meter (l.g, l.i, l.k). The
+       HUD sprites are queued in l_AAi and shifted after queueing (l.portShiftHud); the boss bar
+       stays centred. The softkey labels (l.b(Graphics) on every screen, the language screen's
+       pair in l.p) sit in the screen's bottom corners.
        HD 3D (kit runtime/hd3d.h, host/win32_d3d11.cpp): the Windows host presents with Direct3D 11
        and draws the Mascot flushes at the window's resolution with 4x MSAA by default, composed in
        paint order with the 2D around them (DISPLAY: 3D RESOLUTION, ANTI-ALIASING); GDI if Direct3D

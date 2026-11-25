@@ -68,6 +68,16 @@ jint PortConfig::left() {
    return jneg32(PortConfig::ui());
 }
 
+jint PortConfig::hudLeft() {
+   J2ME_CALL("PortConfig.hudLeft()I");
+   return jneg32(PortConfig::ui());
+}
+
+jint PortConfig::hudRight() {
+   J2ME_CALL("PortConfig.hudRight()I");
+   return PortConfig::ui();
+}
+
 jint PortConfig::right(jint width) {
    J2ME_CALL("PortConfig.right(I)I");
    return jadd32(width, PortConfig::ui());
